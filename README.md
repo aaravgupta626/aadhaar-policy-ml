@@ -1,16 +1,16 @@
 # aadhaar-policy-ml
 
 Analysis and machine-learning modelling of India's **2019 State of Aadhaar
-survey** — who has Aadhaar, who does not, how it is experienced, and whether
+survey** - who has Aadhaar, who does not, how it is experienced, and whether
 ownership can be predicted from survey responses.
 
 ## The question
 
 Aadhaar is India's biometric identity system, used to access welfare
 (rations, rural employment, pensions) and everyday services (bank accounts,
-SIM cards, LPG subsidies). The 2019 State of Aadhaar survey — the largest
+SIM cards, LPG subsidies). The 2019 State of Aadhaar survey - the largest
 primary dataset on a national digital ID anywhere, covering 167,000+
-households — asked people about enrolment, use, trust and exclusion.
+households - asked people about enrolment, use, trust and exclusion.
 
 This repo asks three things:
 
@@ -19,7 +19,7 @@ This repo asks three things:
 2. **Who is left out?** Which groups are least likely to have Aadhaar, and
    where should outreach concentrate?
 3. **Can ownership be predicted?** Given survey answers, can a model flag the
-   people least likely to have Aadhaar — so outreach can be targeted instead
+   people least likely to have Aadhaar - so outreach can be targeted instead
    of blanket?
 
 ## Data
@@ -35,15 +35,15 @@ households in 16 states + 1 union territory), four files:
 | `20191118-random-sample-mem.csv` | Member file, random sample |
 
 **The data is not bundled in this repo.** The links the files were
-downloaded from in 2021 no longer resolve — all four return HTTP 404
-(verified 4 December 2026) — and no copy of the files exists locally. See
+downloaded from in 2021 no longer resolve - all four return HTTP 404
+(verified 4 December 2026) - and no copy of the files exists locally. See
 [`data/README.md`](data/README.md) for the full provenance note and how to
 obtain the originals (the underlying survey data is public via the State of
 Aadhaar site; contact `info@stateofaadhaar.in`). Place the four CSVs in
 `data/` and everything runs.
 
 Because the data cannot be re-run right now, **every number in this README
-comes from the notebooks' saved outputs (May 2021)** — see
+comes from the notebooks' saved outputs (May 2021)** - see
 [`results/saved_metrics.md`](results/saved_metrics.md) for the full
 transcribed record with provenance. Nothing here is invented, and where a
 cleanup changed a metric's definition, the stale output was cleared from the
@@ -53,7 +53,7 @@ notebook rather than kept.
 
 - **Preparation.** The over-sample and random-sample files are concatenated
   (individual-level and household/member-level frames). Columns with >40%
-  missing values are dropped (a pragmatic cutoff — no sensitivity check was
+  missing values are dropped (a pragmatic cutoff - no sensitivity check was
   run). Three school-related columns have missing values filled as
   "Don't know" so they survive the drop.
 - **Target.** `xr_has_aadhaar`: label encoding sorts the answers
@@ -67,30 +67,30 @@ notebook rather than kept.
   reported metrics stay honest). See the imbalance discussion in notebook 02.
 - **Feature selection.** Recursive feature elimination over logistic
   regression, 1–21 features, scored on the **held-out test set** (the first
-  draft scored on training data — fixed here; see "Changes made").
+  draft scored on training data - fixed here; see "Changes made").
 - **Models.** Logistic regression, random forest, SVM (RBF), XGBoost,
-  Gaussian naive Bayes, k-NN — each untuned and with `GridSearchCV` tuning.
+  Gaussian naive Bayes, k-NN - each untuned and with `GridSearchCV` tuning.
 
 ## Results (saved run, May 2021)
 
-### Notebook 01 — full analysis
+### Notebook 01 - full analysis
 
 | Model | Test accuracy | ROC AUC | Minority-class (no Aadhaar) precision / recall / F1 |
 |---|---:|---:|---:|
 | XGBoost | 0.90 | **0.919** | 0.52 / 0.83 / 0.64 |
-| XGBoost, tuned (gbtree, lr 0.1, 200 trees) | 0.89 | — | 0.51 / 0.83 / 0.63 |
+| XGBoost, tuned (gbtree, lr 0.1, 200 trees) | 0.89 | - | 0.51 / 0.83 / 0.63 |
 | Random forest | 0.89 | 0.908 | 0.50 / 0.82 / 0.62 |
-| Random forest, tuned (gini, 150 trees) | 0.89 | — | 0.50 / 0.82 / 0.62 |
-| SVC, tuned (C 0.5, gamma 0.5) | 0.89 | — | 0.49 / 0.83 / 0.62 |
+| Random forest, tuned (gini, 150 trees) | 0.89 | - | 0.50 / 0.82 / 0.62 |
+| SVC, tuned (C 0.5, gamma 0.5) | 0.89 | - | 0.49 / 0.83 / 0.62 |
 | k-NN, tuned (brute, k 5, uniform) | 0.89 | 0.892 | 0.49 / 0.82 / 0.62 |
-| k-NN | 0.86 | — | 0.43 / 0.82 / 0.57 |
-| SVC | 0.82 | — | 0.36 / 0.81 / 0.49 |
-| Logistic regression (RFE, 11 features) | 0.78 | — | 0.31 / 0.83 / 0.46 |
+| k-NN | 0.86 | - | 0.43 / 0.82 / 0.57 |
+| SVC | 0.82 | - | 0.36 / 0.81 / 0.49 |
+| Logistic regression (RFE, 11 features) | 0.78 | - | 0.31 / 0.83 / 0.46 |
 | Gaussian naive Bayes | 0.71 | 0.773 | 0.21 / 0.59 / 0.31 |
 
-### Notebook 02 — model comparison (RFE, 19 features)
+### Notebook 02 - model comparison (RFE, 19 features)
 
-Best model: **tuned SVM (RBF, C 0.5, gamma 0.3)** — accuracy **0.91**,
+Best model: **tuned SVM (RBF, C 0.5, gamma 0.3)** - accuracy **0.91**,
 minority-class precision 0.56, recall 0.77, F1 **0.65**. XGBoost is
 effectively tied (0.90 accuracy, F1 0.64). Full table:
 
@@ -106,7 +106,7 @@ effectively tied (0.90 accuracy, F1 0.64). Full table:
 | Logistic regression (RFE, 19 features) | 0.78 | 0.31 / 0.75 / 0.43 |
 
 A correction: earlier notes on this experiment quoted the tuned SVM at
-"~0.95 accuracy". That is not what the saved outputs show — it is **0.91**,
+"~0.95 accuracy". That is not what the saved outputs show - it is **0.91**,
 and the 0.95 figure is not repeated anywhere in this repo.
 
 ### Survey findings (saved run)
@@ -121,7 +121,7 @@ and the 0.95 figure is not repeated anywhere in this repo.
   (1,128, 4%).
 - **The sample is biased by design:** the in-depth survey deliberately
   over-sampled vulnerable groups and pooled them with the random sample
-  without survey weights — so the percentages are survey-sample estimates,
+  without survey weights - so the percentages are survey-sample estimates,
   not population estimates.
 
 ### The honest headline
@@ -152,7 +152,7 @@ Or run the comparison from the command line (writes
 python -m scripts.run_comparison
 ```
 
-Fast check that the code runs, with no data needed (synthetic data only —
+Fast check that the code runs, with no data needed (synthetic data only -
 its numbers are not results):
 
 ```bash
@@ -218,13 +218,13 @@ saved outputs are otherwise untouched. What changed, and why:
   xgboost 2.1.4). Reports stay in the repo's 1/2 coding and match the saved
   outputs.
 - **Modern scikit-learn fix**: `RFE(log_reg, 19)` is now written
-  `RFE(log_reg, n_features_to_select=19)` — the positional form raises
-  `TypeError` on scikit-learn 1.9 (verified) — and the no-op
+  `RFE(log_reg, n_features_to_select=19)` - the positional form raises
+  `TypeError` on scikit-learn 1.9 (verified) - and the no-op
   `LogisticRegression(n_jobs=-1)` is dropped (`n_jobs` has no effect since
   1.8 and is removed in 1.10).
 - **Added narrative throughout notebook 02** (it had none), an explicit
   best-model conclusion, and the imbalance discussion.
-- Verified: no credentials anywhere; no invented numbers — every figure is
+- Verified: no credentials anywhere; no invented numbers - every figure is
   either a saved output or clearly marked as needing a re-run.
 
 ## What I'd do next
@@ -232,7 +232,7 @@ saved outputs are otherwise untouched. What changed, and why:
 1. Restore the data and re-run; confirm the saved numbers reproduce and
    fill in the cleared RFE tables.
 2. Replace label encoding with one-hot encoding for low-cardinality fields
-   (state, caste, religion) — label encoding imposes a false ordering.
+   (state, caste, religion) - label encoding imposes a false ordering.
 3. Tackle the minority class properly: `class_weight="balanced"` first,
    then SMOTE *inside* CV folds, threshold tuning, and PR-AUC alongside
    ROC AUC.
@@ -240,9 +240,9 @@ saved outputs are otherwise untouched. What changed, and why:
 5. Apply survey weights (or split over-sample vs random-sample) before
    quoting any population-level figure.
 6. Re-derive the two hardcoded waterfall tabulations from the raw data.
-7. Drop the person-ID column from the candidate features — it is an
+7. Drop the person-ID column from the candidate features - it is an
    identifier, not a signal.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
