@@ -9,7 +9,7 @@ tree/neighbour models. Prints every classification report and writes a
 one-row-per-model summary CSV.
 
 Requires the survey CSVs in data/ (see data/README.md). For a fast check
-that the code itself runs, use `python -m src.smoke_test` instead — it runs
+that the code itself runs, use `python -m src.smoke_test` instead - it runs
 the same helpers on synthetic data and needs no survey files.
 """
 import argparse
