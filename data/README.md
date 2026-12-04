@@ -1,4 +1,4 @@
-# Data — State of Aadhaar 2019, in-depth survey
+# Data - State of Aadhaar 2019, in-depth survey
 
 This directory should hold the four in-depth-survey CSVs the notebooks use:
 
@@ -15,7 +15,7 @@ The files are **not** in this repo. They were downloaded in 2021 from a
 public S3 bucket; all four links now return **HTTP 404** (checked
 4 December 2026 with `curl -I`), and no copy of the files exists on disk
 anywhere accessible to this repo. Nothing in the notebooks could be re-run
-against the real data for that reason, and no sample could be recovered —
+against the real data for that reason, and no sample could be recovered -
 the notebooks contain only aggregate outputs (charts, classification
 reports), no raw rows.
 
@@ -57,5 +57,5 @@ Place the four CSVs in this directory and run either notebook, or:
 python -m scripts.run_comparison
 ```
 
-No other setup is needed — the loader checks for all four files and fails
+No other setup is needed - the loader checks for all four files and fails
 with a clear message if any is missing.
