@@ -7,7 +7,7 @@ frame is built from the household/member frame with label encoding and random
 undersampling of the training set.
 
 The survey CSVs are not bundled in this repo (their original download links
-no longer resolve — see data/README.md). Every function here raises a clear
+no longer resolve - see data/README.md). Every function here raises a clear
 error telling the reader where the files go.
 """
 from pathlib import Path
@@ -49,7 +49,7 @@ def find_data_dir(start=None):
             return d
     raise FileNotFoundError(
         "Aadhaar survey CSVs not found. Place the four 20191118-*.csv files "
-        "in data/ at the repo root — see data/README.md for how to obtain them."
+        "in data/ at the repo root - see data/README.md for how to obtain them."
     )
 
 
@@ -103,7 +103,7 @@ def prepare_model_frame(family, test_size=0.3, random_state=42):
 
     Steps (same as the notebooks):
       1. keep object-dtype columns plus the target;
-      2. label-encode every column (alphabetical order — see the note on
+      2. label-encode every column (alphabetical order - see the note on
          DROP_ENCODED_VALUES above for what the target codes mean);
       3. drop the "Don't know" (0) and missing (3) target codes;
       4. drop the redundant urban/rural duplicate column;

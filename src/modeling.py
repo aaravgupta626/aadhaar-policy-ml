@@ -18,7 +18,7 @@ def rfe_heldout_scores(x_train, y_train, x_test, y_test, max_features=None):
 
     For each feature count from 1 to ``max_features`` (default: all features),
     RFE refits logistic regression on the training set and the per-class F1
-    is computed on the test set. Scoring on train — as the first draft did —
+    is computed on the test set. Scoring on train - as the first draft did -
     is optimistic and cannot be compared across feature counts.
 
     Returns a DataFrame with columns: n_features, features, f1_class1,

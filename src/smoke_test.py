@@ -1,7 +1,7 @@
 """Smoke test: verify the repo's data-prep and modelling code runs.
 
 Runs the same helpers the notebooks and scripts/run_comparison.py use, but
-on a small synthetic survey-like frame — no Aadhaar CSVs needed. This proves
+on a small synthetic survey-like frame - no Aadhaar CSVs needed. This proves
 the code paths work (encoding, split, undersampling, held-out RFE scoring,
 model training, ROC AUC). It proves nothing about Aadhaar: the numbers it
 prints are from random synthetic data and must never be quoted as results.
@@ -76,7 +76,7 @@ def main():
     auc, _ = modeling.roc_auc(
         XGBClassifier(n_estimators=50).fit(x_train[features], y_train - 1),
         x_test, y_test, features)
-    print(f"smoke ROC AUC: {auc:.3f} (synthetic data — not a result)")
+    print(f"smoke ROC AUC: {auc:.3f} (synthetic data - not a result)")
     assert 0.0 < result["accuracy"] <= 1.0
 
     try:
