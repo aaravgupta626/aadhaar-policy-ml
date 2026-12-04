@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-build/
+.venv*/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Generated outputs (reproducible via scripts/run_comparison.py)
+results/model_comparison.csv
+tree.dot
+tree.png
+
+# Local pip build scratch
+.tmp-pip/
+
+# OS
+.DS_Store
+Thumbs.db
